@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Iniciar Sesión</h1>
+        
+        <form action="/ejercicio2" method="POST">
+            <div class="form-group">
+                <label for="usuario">Usuario:</label>
+                <input type="text" id="usuario" name="usuario" required value="{{ request.form.usuario if request.form.usuario }}">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn-formulario">Ingresar</button>
+        </form>
+
+        {% if mensaje %}
+            {% if correcto %}
+            <div class="resultado">
+                <h2>Resultado del Login</h2>
+                <p>{{ mensaje }}</p>
+            </div>
+            {% else %}
+            <div class="error">
+                <h2>Error de Login</h2>
+                <p>{{ mensaje }}</p>
+            </div>
+            {% endif %}
+        {% endif %}
+
+        <a href="/" class="btn btn-volver">Volver al Menú</a>
+    </div>
+</body>
+</html>
